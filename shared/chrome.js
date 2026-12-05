@@ -95,11 +95,6 @@ export function mountChrome(world) {
   const listenBtn = chip.querySelector('.chip-listen');
   let playing = false;
   listenBtn.addEventListener('click', () => {
-    if (!playing) {
-      const health = window.appHealth;
-      health?.track('song_listen_clicked');
-      void Promise.resolve(health?.flush?.()).catch(() => {});
-    }
     const player = world.frames.find((frame) => frame.spec.type === 'player');
     if (player) world.openFrame(player.spec.id);
     const pf = player?.el;

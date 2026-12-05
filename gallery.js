@@ -1,8 +1,6 @@
 import { DESC, ERAS, galleryIntro } from './shared/gallery-copy.js';
 // Gallery — renders one door per song from the registry. Each door carries a
 // miniature of its world's skin; adding a song to shared/songs.js is enough.
-import './shared/clarity.js';
-import './shared/app-health.js';
 import { ORDER, SONGS } from './shared/songs.js';
 
 
