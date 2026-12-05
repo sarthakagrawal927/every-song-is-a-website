@@ -1,16 +1,1 @@
-const projectId = 'ymduocdsrk';
-
-if (location.hostname === 'music.significanthobbies.com') {
-  (function loadClarity(c, l, a, r, i, t, y) {
-    c[a] = c[a] || function clarityQueue() {
-      (c[a].q = c[a].q || []).push(arguments);
-    };
-    t = l.createElement(r);
-    t.async = 1;
-    t.src = `https://www.clarity.ms/tag/${i}`;
-    y = l.getElementsByTagName(r)[0];
-    y.parentNode.insertBefore(t, y);
-  })(window, document, 'clarity', 'script', projectId);
-
-  window.clarity('set', 'project_id', 'every-song-is-a-website');
-}
+// Retained for cached gallery pages that still import this retired module.

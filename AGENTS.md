@@ -1,6 +1,6 @@
 # Every Song Is a Website — agent instructions
 
-Dependency-free static site. No build step, no package manager, no backend.
+Dependency-free static site. No package manager or backend. Cloudflare release packaging pre-renders public discovery documents.
 
 ## Run
 
@@ -46,10 +46,13 @@ node --check shared/*.js themes/*.js   # syntax check all modules
 
 ## Deploy
 
-Live at **https://music.significanthobbies.com** — a static-assets Cloudflare
-Worker (`wrangler.jsonc`: `assets.directory: ./`, `not_found_handling:
-404-page`, custom-domain route). Deploy with `npx wrangler deploy` from this
-directory; `.assetsignore` keeps repo artifacts out of the bundle.
+The archived gallery uses **https://music.significanthobbies.com**. For a release,
+`node tools/build-static-site.mjs` prints the generated assets-only Wrangler
+configuration path. The manual deploy workflow passes that exact path via
+`--config`. The root config and historical Worker remain as recovery source.
+The generated public directory contains the gallery and its explicit Markdown
+and JSON URLs. Canonical gallery URLs always serve HTML. Simple cross-origin
+GET/HEAD requests to the published discovery endpoints are supported.
 
 ## Rules
 
